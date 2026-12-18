@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> </title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ead8f5;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #70458a;
+    }
+    .counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 28px);
+      padding: 24px;
+      width: 100%;
+    }
+    .unit {
+      min-width: 0;
+      text-align: center;
+    }
+    .number {
+      font-size: clamp(2.2rem, 9vw, 5.5rem);
+      line-height: 1;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04em;
+    }
+    .label {
+      margin-top: 12px;
+      font-size: clamp(0.65rem, 2vw, 0.9rem);
+      letter-spacing: 0.12em;
+      color: #9674a9;
+    }
+    @media (max-width: 420px) {
+      .counter { gap: 9px; padding: 12px; }
+      .number { font-size: clamp(1.8rem, 10vw, 3rem); }
+      .label { font-size: 0.58rem; letter-spacing: 0.06em; }
+    }
+  </style>
+</head>
+<body>
+  <main class="counter" aria-label="Cuenta regresiva">
+    <div class="unit"><div class="number" id="days">000</div><div class="label">DÍAS</div></div>
+    <div class="unit"><div class="number" id="hours">00</div><div class="label">HORAS</div></div>
+    <div class="unit"><div class="number" id="minutes">00</div><div class="label">MIN</div></div>
+    <div class="unit"><div class="number" id="seconds">00</div><div class="label">SEG</div></div>
+  </main>
+
+  <script>
+    // 10 de marzo de 2027 a las 00:00, hora de Argentina (UTC-3).
+    const target = new Date("2027-03-10T00:00:00-03:00").getTime();
+
+    const elements = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+
+    function updateCounter() {
+      const remaining = Math.max(0, target - Date.now());
+      const totalSeconds = Math.floor(remaining / 1000);
+
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      elements.days.textContent = String(days).padStart(3, "0");
+      elements.hours.textContent = String(hours).padStart(2, "0");
+      elements.minutes.textContent = String(minutes).padStart(2, "0");
+      elements.seconds.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
